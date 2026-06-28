@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocabulary Builder — Environment</title>
+<style>
+  :root{
+    --paper:#FAF7F0;
+    --ink:#1F2A24;
+    --moss:#3D5A45;
+    --moss-deep:#27392E;
+    --clay:#B5654A;
+    --line:#D8D0BE;
+    --card:#FFFFFF;
+    --band75:#3D5A45;
+    --band8:#B5654A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+    line-height:1.6;
+  }
+  .utility{font-family:'Courier New',monospace; letter-spacing:0.03em;}
+
+  header.hero{
+    padding:64px 8vw 40px;
+    border-bottom:3px solid var(--moss-deep);
+    background:
+      radial-gradient(circle at 85% 15%, rgba(181,101,74,0.08), transparent 45%),
+      var(--paper);
+  }
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--clay);
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(34px,5vw,56px);
+    margin:0 0 14px;
+    line-height:1.05;
+    color:var(--moss-deep);
+    font-weight:700;
+  }
+  .lede{
+    max-width:680px;
+    font-size:18px;
+    color:#3a4540;
+  }
+  .meta-row{
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'Courier New',monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    padding:6px 14px;
+    border:1px solid var(--moss-deep);
+    border-radius:999px;
+    color:var(--moss-deep);
+    background:var(--card);
+  }
+  .tag.band8{border-color:var(--clay); color:var(--clay);}
+
+  main{padding:0 8vw 100px; max-width:1100px; margin:0 auto;}
+
+  section{margin-top:64px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-bottom:2px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:28px;
+  }
+  .section-letter{
+    font-family:'Courier New',monospace;
+    font-size:14px;
+    color:var(--clay);
+    border:1px solid var(--clay);
+    padding:3px 9px;
+    border-radius:6px;
+  }
+  .section-head h2{
+    margin:0;
+    font-size:26px;
+    color:var(--moss-deep);
+  }
+  .section-sub{
+    font-size:14px;
+    color:#6b7570;
+    margin-left:auto;
+    font-family:'Courier New',monospace;
+  }
+
+  /* Intro */
+  .intro-card{
+    background:var(--card);
+    border-left:4px solid var(--moss);
+    padding:24px 28px;
+    border-radius:4px;
+  }
+
+  /* Vocabulary grid */
+  .vocab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:18px;
+  }
+  .vcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+    position:relative;
+  }
+  .vcard .num{
+    position:absolute; top:14px; right:16px;
+    font-family:'Courier New',monospace;
+    font-size:12px; color:#b9b2a0;
+  }
+  .vcard h3{
+    margin:0 0 4px;
+    font-size:19px;
+    color:var(--moss-deep);
+  }
+  .vcard .pos{
+    font-family:'Courier New',monospace;
+    font-size:11.5px;
+    color:var(--clay);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:8px;
+    display:block;
+  }
+  .vcard p{margin:6px 0; font-size:14.5px;}
+  .vcard .lbl{font-weight:700; font-size:12px; color:#6b7570; text-transform:uppercase; letter-spacing:0.04em; font-family:'Courier New',monospace;}
+  .bonus .vcard{border-color:var(--clay); background:#FFF7F2;}
+
+  /* Exercises */
+  .ex-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px 28px;
+  }
+  ol.exlist, ol.matchlist{padding-left:22px;}
+  ol.exlist li, ol.matchlist li{margin-bottom:12px; font-size:16px;}
+  .blank{
+    border-bottom:2px solid var(--moss);
+    display:inline-block;
+    min-width:140px;
+    text-align:center;
+  }
+  .match-cols{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  .match-cols h4{font-family:'Courier New',monospace; font-size:13px; letter-spacing:0.05em; color:var(--clay); text-transform:uppercase;}
+  input.ans-input{
+    font-family:'Courier New',monospace;
+    border:none;
+    border-bottom:2px dashed var(--moss);
+    background:transparent;
+    width:60px;
+    font-size:15px;
+    text-align:center;
+    color:var(--moss-deep);
+  }
+
+  /* Writing prompts */
+  .prompt-box{
+    border:1px dashed var(--clay);
+    border-radius:6px;
+    padding:16px 20px;
+    margin-bottom:16px;
+    background:#FFF9F4;
+  }
+  .prompt-box .lbl{font-family:'Courier New',monospace; font-size:12px; color:var(--clay); text-transform:uppercase;}
+
+  /* Answer key */
+  details.key{
+    background:var(--moss-deep);
+    color:#EDEAE0;
+    border-radius:8px;
+    padding:6px 24px 6px;
+    margin-top:60px;
+  }
+  details.key summary{
+    cursor:pointer;
+    font-size:20px;
+    padding:18px 0;
+    font-weight:700;
+    list-style:none;
+  }
+  details.key summary::-webkit-details-marker{display:none;}
+  details.key summary::before{
+    content:"▸ ";
+    color:var(--clay);
+  }
+  details.key[open] summary::before{content:"▾ ";}
+  .key-block{padding-bottom:24px;}
+  .key-block h4{
+    color:#F0C8B0;
+    font-family:'Courier New',monospace;
+    font-size:14px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    border-bottom:1px solid #4a5e51;
+    padding-bottom:6px;
+    margin-top:28px;
+  }
+  .key-block ol, .key-block ul{padding-left:20px; font-size:15px;}
+  .key-block li{margin-bottom:8px;}
+  .key-explain{color:#B9C8BB; font-size:13.5px;}
+
+  footer{
+    text-align:center;
+    padding:40px 0 10px;
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    color:#9a9486;
+  }
+
+  @media(max-width:640px){
+    .match-cols{grid-template-columns:1fr;}
+    header.hero{padding:48px 6vw 32px;}
+    main{padding:0 6vw 80px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">IELTS Vocabulary Builder · Self-Study Worksheet</div>
+  <h1>Environment</h1>
+  <p class="lede">Topic chosen: <strong>the environment</strong> — one of the most frequently tested themes in IELTS Writing Task 2, Speaking Part 3, and Academic Reading. The words below appear constantly in essay questions about climate change, conservation, pollution, and sustainable development.</p>
+  <div class="meta-row">
+    <span class="tag">Band 7.5–8.5 Vocabulary</span>
+    <span class="tag">20 Core Words</span>
+    <span class="tag band8">+4 Bonus Words (Band 8+)</span>
+    <span class="tag">5 Exercise Sections</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <section>
+    <div class="intro-card">
+      <p><strong>Why this list matters:</strong> Examiners reward <em>lexical resource</em> — the range, precision, and naturalness of your vocabulary — as a full quarter of your Speaking and Writing scores. Generic words like "bad for nature" or "big problem" cap you at Band 6. The words in this worksheet let you write sentences like <em>"unsustainable consumption is exacerbating the depletion of finite resources"</em> instead of <em>"using too much is making things run out."</em> Learn the collocations, not just the definitions — collocations are what make your English sound natural rather than translated.</p>
+    </div>
+  </section>
+
+  <!-- TARGET VOCABULARY -->
+  <section id="vocab">
+    <div class="section-head">
+      <span class="section-letter">VOCAB</span>
+      <h2>Target Vocabulary List</h2>
+      <span class="section-sub">20 words · Band 7–8.5</span>
+    </div>
+    <div class="vocab-grid">
+
+      <div class="vcard"><span class="num">01</span>
+        <h3>Sustainable</h3><span class="pos">adjective</span>
+        <p>Able to continue over time without depleting resources or causing lasting damage.</p>
+        <p><span class="lbl">Example:</span> Governments must invest in <strong>sustainable</strong> energy sources to reduce reliance on fossil fuels.</p>
+        <p><span class="lbl">Synonym:</span> viable &nbsp; <span class="lbl">Collocation:</span> sustainable development</p>
+      </div>
+
+      <div class="vcard"><span class="num">02</span>
+        <h3>Depletion</h3><span class="pos">noun</span>
+        <p>The reduction in the amount of something, especially a natural resource.</p>
+        <p><span class="lbl">Example:</span> The <strong>depletion</strong> of the ozone layer was a major environmental concern in the 1990s.</p>
+        <p><span class="lbl">Synonym:</span> exhaustion &nbsp; <span class="lbl">Collocation:</span> depletion of resources</p>
+      </div>
+
+      <div class="vcard"><span class="num">03</span>
+        <h3>Mitigate</h3><span class="pos">verb</span>
+        <p>To make a problem or its effects less severe.</p>
+        <p><span class="lbl">Example:</span> Planting trees can help <strong>mitigate</strong> the effects of climate change.</p>
+        <p><span class="lbl">Synonym:</span> alleviate &nbsp; <span class="lbl">Collocation:</span> mitigate the impact (of)</p>
+      </div>
+
+      <div class="vcard"><span class="num">04</span>
+        <h3>Emissions</h3><span class="pos">noun (plural)</span>
+        <p>Gases or substances released into the air, typically by vehicles or industry.</p>
+        <p><span class="lbl">Example:</span> Carbon <strong>emissions</strong> from factories have risen sharply over the past decade.</p>
+        <p><span class="lbl">Synonym:</span> discharge &nbsp; <span class="lbl">Collocation:</span> reduce/curb emissions</p>
+      </div>
+
+      <div class="vcard"><span class="num">05</span>
+        <h3>Biodiversity</h3><span class="pos">noun</span>
+        <p>The variety of plant and animal life in a particular habitat or in the world.</p>
+        <p><span class="lbl">Example:</span> Deforestation poses a serious threat to global <strong>biodiversity</strong>.</p>
+        <p><span class="lbl">Synonym:</span> ecological variety &nbsp; <span class="lbl">Collocation:</span> loss of biodiversity</p>
+      </div>
+
+      <div class="vcard"><span class="num">06</span>
+        <h3>Deforestation</h3><span class="pos">noun</span>
+        <p>The clearing or destruction of forested land, often for agriculture or industry.</p>
+        <p><span class="lbl">Example:</span> Large-scale <strong>deforestation</strong> in the Amazon has accelerated climate change.</p>
+        <p><span class="lbl">Synonym:</span> clear-cutting &nbsp; <span class="lbl">Collocation:</span> rampant deforestation</p>
+      </div>
+
+      <div class="vcard"><span class="num">07</span>
+        <h3>Renewable</h3><span class="pos">adjective</span>
+        <p>Describing a resource that is naturally replenished and will not run out.</p>
+        <p><span class="lbl">Example:</span> Solar and wind power are examples of <strong>renewable</strong> energy.</p>
+        <p><span class="lbl">Synonym:</span> replenishable &nbsp; <span class="lbl">Collocation:</span> renewable energy source</p>
+      </div>
+
+      <div class="vcard"><span class="num">08</span>
+        <h3>Detrimental</h3><span class="pos">adjective</span>
+        <p>Causing harm or damage.</p>
+        <p><span class="lbl">Example:</span> Overfishing has a <strong>detrimental</strong> effect on marine ecosystems.</p>
+        <p><span class="lbl">Synonym:</span> harmful &nbsp; <span class="lbl">Collocation:</span> detrimental effect/impact</p>
+      </div>
+
+      <div class="vcard"><span class="num">09</span>
+        <h3>Conservation</h3><span class="pos">noun</span>
+        <p>The protection and careful management of the environment and natural resources.</p>
+        <p><span class="lbl">Example:</span> Wildlife <strong>conservation</strong> programmes have helped several species recover.</p>
+        <p><span class="lbl">Synonym:</span> preservation &nbsp; <span class="lbl">Collocation:</span> conservation efforts/programme</p>
+      </div>
+
+      <div class="vcard"><span class="num">10</span>
+        <h3>Pollutant</h3><span class="pos">noun</span>
+        <p>A substance that contaminates air, water, or soil.</p>
+        <p><span class="lbl">Example:</span> Industrial waste is a major source of water <strong>pollutants</strong>.</p>
+        <p><span class="lbl">Synonym:</span> contaminant &nbsp; <span class="lbl">Collocation:</span> airborne pollutants</p>
+      </div>
+
+      <div class="vcard"><span class="num">11</span>
+        <h3>Eco-friendly</h3><span class="pos">adjective</span>
+        <p>Not harmful to the environment.</p>
+        <p><span class="lbl">Example:</span> More consumers are choosing <strong>eco-friendly</strong> packaging over plastic.</p>
+        <p><span class="lbl">Synonym:</span> environmentally friendly &nbsp; <span class="lbl">Collocation:</span> eco-friendly alternative</p>
+      </div>
+
+      <div class="vcard"><span class="num">12</span>
+        <h3>Carbon footprint</h3><span class="pos">noun phrase</span>
+        <p>The total amount of greenhouse gases produced by a person's or organisation's activities.</p>
+        <p><span class="lbl">Example:</span> Flying frequently significantly increases one's <strong>carbon footprint</strong>.</p>
+        <p><span class="lbl">Synonym:</span> carbon output &nbsp; <span class="lbl">Collocation:</span> reduce/offset your carbon footprint</p>
+      </div>
+
+      <div class="vcard"><span class="num">13</span>
+        <h3>Ecosystem</h3><span class="pos">noun</span>
+        <p>A community of living organisms interacting with their physical environment.</p>
+        <p><span class="lbl">Example:</span> Coral reefs are among the most fragile <strong>ecosystems</strong> on Earth.</p>
+        <p><span class="lbl">Synonym:</span> habitat network &nbsp; <span class="lbl">Collocation:</span> fragile/delicate ecosystem</p>
+      </div>
+
+      <div class="vcard"><span class="num">14</span>
+        <h3>Unprecedented</h3><span class="pos">adjective</span>
+        <p>Never having happened or existed before.</p>
+        <p><span class="lbl">Example:</span> The region experienced <strong>unprecedented</strong> flooding last summer.</p>
+        <p><span class="lbl">Synonym:</span> unparalleled &nbsp; <span class="lbl">Collocation:</span> unprecedented scale/levels</p>
+      </div>
+
+      <div class="vcard"><span class="num">15</span>
+        <h3>Exacerbate</h3><span class="pos">verb</span>
+        <p>To make a problem or negative situation worse.</p>
+        <p><span class="lbl">Example:</span> Rapid urbanisation has <strong>exacerbated</strong> air pollution in major cities.</p>
+        <p><span class="lbl">Synonym:</span> aggravate &nbsp; <span class="lbl">Collocation:</span> exacerbate the problem/situation</p>
+      </div>
+
+      <div class="vcard"><span class="num">16</span>
+        <h3>Greenhouse gas</h3><span class="pos">noun phrase</span>
+        <p>A gas that traps heat in the atmosphere, contributing to global warming.</p>
+        <p><span class="lbl">Example:</span> Carbon dioxide is the most abundant <strong>greenhouse gas</strong> produced by human activity.</p>
+        <p><span class="lbl">Synonym:</span> warming gas &nbsp; <span class="lbl">Collocation:</span> greenhouse gas emissions</p>
+      </div>
+
+      <div class="vcard"><span class="num">17</span>
+        <h3>Finite</h3><span class="pos">adjective</span>
+        <p>Limited in supply; having an end or boundary.</p>
+        <p><span class="lbl">Example:</span> Fossil fuels are a <strong>finite</strong> resource that cannot be replenished quickly.</p>
+        <p><span class="lbl">Synonym:</span> limited &nbsp; <span class="lbl">Collocation:</span> finite resources/supply</p>
+      </div>
+
+      <div class="vcard"><span class="num">18</span>
+        <h3>Habitat</h3><span class="pos">noun</span>
+        <p>The natural home or environment of an animal or plant.</p>
+        <p><span class="lbl">Example:</span> Rising sea levels are destroying coastal <strong>habitats</strong>.</p>
+        <p><span class="lbl">Synonym:</span> environment &nbsp; <span class="lbl">Collocation:</span> natural habitat</p>
+      </div>
+
+      <div class="vcard"><span class="num">19</span>
+        <h3>Regulation</h3><span class="pos">noun</span>
+        <p>An official rule or law designed to control behaviour, often issued by an authority.</p>
+        <p><span class="lbl">Example:</span> Stricter <strong>regulations</strong> on emissions could slow climate change.</p>
+        <p><span class="lbl">Synonym:</span> legislation &nbsp; <span class="lbl">Collocation:</span> environmental regulation</p>
+      </div>
+
+      <div class="vcard"><span class="num">20</span>
+        <h3>Degradation</h3><span class="pos">noun</span>
+        <p>The process of something being damaged or made worse in quality.</p>
+        <p><span class="lbl">Example:</span> Soil <strong>degradation</strong> caused by intensive farming threatens food security.</p>
+        <p><span class="lbl">Synonym:</span> deterioration &nbsp; <span class="lbl">Collocation:</span> environmental degradation</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BONUS -->
+  <section class="bonus" id="bonus">
+    <div class="section-head">
+      <span class="section-letter">BONUS</span>
+      <h2>Challenge Words for High Achievers</h2>
+      <span class="section-sub">Band 8+</span>
+    </div>
+    <div class="vocab-grid">
+      <div class="vcard"><span class="num">B1</span>
+        <h3>Anthropogenic</h3><span class="pos">adjective</span>
+        <p>Caused or produced by human activity.</p>
+        <p><span class="lbl">Example:</span> <strong>Anthropogenic</strong> climate change is now scientifically indisputable.</p>
+        <p><span class="lbl">Synonym:</span> human-induced &nbsp; <span class="lbl">Collocation:</span> anthropogenic factors/causes</p>
+      </div>
+      <div class="vcard"><span class="num">B2</span>
+        <h3>Irreversible</h3><span class="pos">adjective</span>
+        <p>Impossible to undo or change back to a previous state.</p>
+        <p><span class="lbl">Example:</span> Some scientists warn that certain ecological damage may be <strong>irreversible</strong>.</p>
+        <p><span class="lbl">Synonym:</span> irrevocable &nbsp; <span class="lbl">Collocation:</span> irreversible damage</p>
+      </div>
+      <div class="vcard"><span class="num">B3</span>
+        <h3>Encroachment</h3><span class="pos">noun</span>
+        <p>The gradual intrusion of one thing (often human activity) into the territory of another.</p>
+        <p><span class="lbl">Example:</span> Urban <strong>encroachment</strong> on wetlands has displaced numerous species.</p>
+        <p><span class="lbl">Synonym:</span> intrusion &nbsp; <span class="lbl">Collocation:</span> encroachment on/upon</p>
+      </div>
+      <div class="vcard"><span class="num">B4</span>
+        <h3>Galvanise</h3><span class="pos">verb</span>
+        <p>To shock or excite someone into taking action.</p>
+        <p><span class="lbl">Example:</span> The documentary <strong>galvanised</strong> public opinion on plastic waste.</p>
+        <p><span class="lbl">Synonym:</span> spur &nbsp; <span class="lbl">Collocation:</span> galvanise support/action</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION A -->
+  <section id="secA">
+    <div class="section-head">
+      <span class="section-letter">A</span>
+      <h2>Matching: Words to Definitions</h2>
+      <span class="section-sub">Match 1–10 with a–j</span>
+    </div>
+    <div class="ex-card">
+      <div class="match-cols">
+        <div>
+          <h4>Word</h4>
+          <ol class="matchlist">
+            <li>Sustainable <input class="ans-input" placeholder="___"></li>
+            <li>Depletion <input class="ans-input" placeholder="___"></li>
+            <li>Mitigate <input class="ans-input" placeholder="___"></li>
+            <li>Biodiversity <input class="ans-input" placeholder="___"></li>
+            <li>Detrimental <input class="ans-input" placeholder="___"></li>
+            <li>Pollutant <input class="ans-input" placeholder="___"></li>
+            <li>Finite <input class="ans-input" placeholder="___"></li>
+            <li>Exacerbate <input class="ans-input" placeholder="___"></li>
+            <li>Habitat <input class="ans-input" placeholder="___"></li>
+            <li>Degradation <input class="ans-input" placeholder="___"></li>
+          </ol>
+        </div>
+        <div>
+          <h4>Definition</h4>
+          <ol class="matchlist" type="a">
+            <li>The natural home of a plant or animal</li>
+            <li>A substance that contaminates the environment</li>
+            <li>Limited in supply</li>
+            <li>The variety of life in a habitat</li>
+            <li>To make a problem worse</li>
+            <li>Able to continue without depleting resources</li>
+            <li>The reduction in amount of a resource</li>
+            <li>Damage in quality over time</li>
+            <li>To make an effect less severe</li>
+            <li>Causing harm or damage</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION B -->
+  <section id="secB">
+    <div class="section-head">
+      <span class="section-letter">B</span>
+      <h2>Gap-Fill: Sentence Completion</h2>
+      <span class="section-sub">Complete each sentence with the correct word</span>
+    </div>
+    <div class="ex-card">
+      <ol class="exlist">
+        <li>Many island nations fear that rising sea levels will cause <span class="blank"></span> changes to their coastlines.</li>
+        <li>The government introduced new <span class="blank"></span> to limit factory emissions.</li>
+        <li>Scientists warn that fossil fuels are a <span class="blank"></span> resource that will eventually run out.</li>
+        <li>Coral bleaching is a clear sign of <span class="blank"></span> in marine ecosystems.</li>
+        <li>Switching to public transport can reduce your <span class="blank"></span> significantly.</li>
+        <li>The destruction of rainforests is one of the leading causes of <span class="blank"></span> loss.</li>
+        <li>Air <span class="blank"></span> from vehicles is the main contributor to smog in large cities.</li>
+        <li>Without intervention, drought conditions are likely to <span class="blank"></span> food shortages in the region.</li>
+        <li>Wind farms generate <span class="blank"></span> energy without producing harmful emissions.</li>
+        <li>Local <span class="blank"></span> efforts have successfully protected the area's wetland habitat.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION C -->
+  <section id="secC">
+    <div class="section-head">
+      <span class="section-letter">C</span>
+      <h2>Synonym / Antonym Recognition</h2>
+      <span class="section-sub">Choose S (synonym) or A (antonym) for each pair</span>
+    </div>
+    <div class="ex-card">
+      <ol class="exlist">
+        <li>Sustainable — Viable &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Finite — Unlimited &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Mitigate — Worsen &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Detrimental — Harmful &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Exacerbate — Alleviate &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Depletion — Exhaustion &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Renewable — Replenishable &nbsp; <input class="ans-input" placeholder="S/A"></li>
+        <li>Degradation — Improvement &nbsp; <input class="ans-input" placeholder="S/A"></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION D -->
+  <section id="secD">
+    <div class="section-head">
+      <span class="section-letter">D</span>
+      <h2>Collocation Practice</h2>
+      <span class="section-sub">Pair each word with its correct collocate</span>
+    </div>
+    <div class="ex-card">
+      <div class="match-cols">
+        <div>
+          <h4>Word</h4>
+          <ol class="matchlist">
+            <li>Reduce <input class="ans-input" placeholder="___"></li>
+            <li>Natural <input class="ans-input" placeholder="___"></li>
+            <li>Renewable <input class="ans-input" placeholder="___"></li>
+            <li>Environmental <input class="ans-input" placeholder="___"></li>
+            <li>Conservation <input class="ans-input" placeholder="___"></li>
+            <li>Fragile <input class="ans-input" placeholder="___"></li>
+          </ol>
+        </div>
+        <div>
+          <h4>Collocate</h4>
+          <ol class="matchlist" type="a">
+            <li>ecosystem</li>
+            <li>habitat</li>
+            <li>efforts</li>
+            <li>energy source</li>
+            <li>emissions</li>
+            <li>degradation</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION E -->
+  <section id="secE">
+    <div class="section-head">
+      <span class="section-letter">E</span>
+      <h2>Writing &amp; Speaking Application</h2>
+      <span class="section-sub">Use at least 8 target words in your response</span>
+    </div>
+    <div class="ex-card">
+      <div class="prompt-box">
+        <span class="lbl">Writing Task 2</span>
+        <p style="margin:8px 0 0;">Some people believe that environmental problems should be solved at a global level, while others think it is more effective to address them at a national level. Discuss both views and give your own opinion.</p>
+      </div>
+      <div class="prompt-box">
+        <span class="lbl">Speaking Part 3</span>
+        <p style="margin:8px 0 0;">Do you think individuals can make a real difference in protecting the environment, or is it mainly the responsibility of governments and corporations?</p>
+      </div>
+      <div class="prompt-box">
+        <span class="lbl">Speaking Part 3</span>
+        <p style="margin:8px 0 0;">How has environmental awareness changed in your country over the last twenty years?</p>
+      </div>
+      <p style="font-size:14px; color:#6b7570;">Write or speak your answer in a notebook or recording app, then check it against the word list above — underline every target word you managed to use.</p>
+    </div>
+  </section>
+
+  <!-- ANSWER KEY -->
+  <details class="key">
+    <summary>Reveal Complete Answer Key &amp; Explanations</summary>
+
+    <div class="key-block">
+      <h4>Section A — Matching</h4>
+      <ol>
+        <li>Sustainable → f <span class="key-explain">("able to continue without depleting resources" is the core meaning)</span></li>
+        <li>Depletion → g <span class="key-explain">(depletion = reduction in amount)</span></li>
+        <li>Mitigate → i <span class="key-explain">(to lessen severity — note it pairs with "effect/impact", not the problem itself)</span></li>
+        <li>Biodiversity → d</li>
+        <li>Detrimental → j <span class="key-explain">(a formal synonym for "harmful")</span></li>
+        <li>Pollutant → b</li>
+        <li>Finite → c <span class="key-explain">(opposite of "infinite" — has a limit)</span></li>
+        <li>Exacerbate → e <span class="key-explain">(always makes something negative worse, never neutral)</span></li>
+        <li>Habitat → a</li>
+        <li>Degradation → h</li>
+      </ol>
+    </div>
+
+    <div class="key-block">
+      <h4>Section B — Gap-Fill</h4>
+      <ol>
+        <li><strong>irreversible</strong> — bonus word; fits because coastline changes from sea-level rise often cannot be undone</li>
+        <li><strong>regulations</strong> — "introduced" collocates with rules/laws</li>
+        <li><strong>finite</strong> — resources that "run out" are limited in supply</li>
+        <li><strong>degradation</strong> — coral bleaching shows ecosystems getting worse in quality</li>
+        <li><strong>carbon footprint</strong> — public transport reduces personal emissions output</li>
+        <li><strong>biodiversity</strong> — rainforest destruction directly reduces species variety</li>
+        <li><strong>pollution / pollutants</strong> — vehicle exhaust causing smog</li>
+        <li><strong>exacerbate</strong> — drought making an existing problem (food shortages) worse</li>
+        <li><strong>renewable</strong> — wind power is naturally replenished</li>
+        <li><strong>conservation</strong> — protecting a habitat is a conservation effort</li>
+      </ol>
+    </div>
+
+    <div class="key-block">
+      <h4>Section C — Synonym/Antonym</h4>
+      <ol>
+        <li>S — both mean "able to be maintained"</li>
+        <li>A — finite means limited; unlimited is the opposite</li>
+        <li>A — mitigate reduces a problem; worsen increases it</li>
+        <li>S — both mean "causing harm"</li>
+        <li>A — exacerbate worsens; alleviate eases</li>
+        <li>S — both describe resource reduction</li>
+        <li>S — both describe resources that can be replenished</li>
+        <li>A — degradation is decline; improvement is positive change</li>
+      </ol>
+    </div>
+
+    <div class="key-block">
+      <h4>Section D — Collocations</h4>
+      <ol>
+        <li>Reduce → e (reduce emissions)</li>
+        <li>Natural → b (natural habitat)</li>
+        <li>Renewable → d (renewable energy source)</li>
+        <li>Environmental → f (environmental degradation)</li>
+        <li>Conservation → c (conservation efforts)</li>
+        <li>Fragile → a (fragile ecosystem)</li>
+      </ol>
+    </div>
+
+    <div class="key-block">
+      <h4>Section E — Self-Check Guide</h4>
+      <p class="key-explain">There's no single correct answer here — examiners assess range and accuracy, not a fixed script. When reviewing your own response, check that you: (1) used words in their correct part of speech, (2) matched collocations exactly as listed (e.g. "mitigate the impact," not "mitigate the resource"), and (3) varied your vocabulary rather than repeating the same two or three words. A strong Band 8 response typically weaves in 10–12 target words naturally across a 250-word essay or a 1-minute speaking answer.</p>
+    </div>
+  </details>
+
+</main>
+
+<footer>IELTS Vocabulary Builder · Topic: Environment · For self-study use</footer>
+
+</body>
+</html>
